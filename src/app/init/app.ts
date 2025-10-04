@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, Router } from '@angular/router';
 import {
   IonSplitPane,
   IonMenu,
@@ -11,7 +11,7 @@ import {
   IonItem,
 } from '@ionic/angular/standalone';
 import { ProductsList } from '../shared/services/products-list';
-import {ProductsListComponent} from '../features/products/components/products-list/products-list.component';
+import { CategoryFilterService } from '../shared/services/category-filter.service';
 
 @Component({
   selector: 'app-root',
@@ -25,18 +25,21 @@ import {ProductsListComponent} from '../features/products/components/products-li
     IonContent,
     IonList,
     IonItem,
-    ProductsListComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  private readonly router = inject(Router);
   productsService = inject(ProductsList);
+  categoryFilterService = inject(CategoryFilterService);
 
   categories = this.productsService.allCategories();
-  selectedCategoryId = signal<string | null>(null);
+  selectedCategoryId = this.categoryFilterService.selectedCategoryId;
 
   selectCategory(categoryId: string | null) {
-    this.selectedCategoryId.set(categoryId);
+    this.categoryFilterService.selectCategory(categoryId);
+    // Navigate to products list to show filtered results
+    this.router.navigate(['/products']);
   }
 }

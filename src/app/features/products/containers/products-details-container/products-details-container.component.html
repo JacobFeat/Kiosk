@@ -1,3 +1,61 @@
-<p>
-  products-details-container works!
-</p>
+@if (product(); as p) {
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button (click)="goBack()" fill="clear">
+          <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title>{{ p.name }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="product-details">
+    <div class="hero-section">
+      <img
+        [ngSrc]="p.image!"
+        [alt]="p.name"
+        width="400"
+        height="300"
+        priority
+        class="hero-image"
+        ngOptimizedImage
+      />
+    </div>
+
+    <div class="content-section">
+      <div class="product-header">
+        <h1 class="product-title">{{ p.name }}</h1>
+        <span class="category-badge">{{ p.category.name }}</span>
+      </div>
+
+      <div class="price-section">
+        <span class="price">{{ p.price.toFixed(2) }} zł</span>
+      </div>
+
+      @if (p.description) {
+        <div class="description-section">
+          <h3>Opis</h3>
+          <p class="description">{{ p.description }}</p>
+        </div>
+      }
+
+      <div class="actions-section">
+        <ion-button expand="block" size="large" class="add-to-cart-btn">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Dodaj do koszyka
+        </ion-button>
+      </div>
+    </div>
+  </ion-content>
+} @else {
+  <ion-content class="ion-padding">
+    <div class="not-found">
+      <ion-icon name="alert-circle" size="large"></ion-icon>
+      <h2>Produkt nie znaleziony</h2>
+      <ion-button (click)="goBack()" fill="outline">
+        Powrót do listy
+      </ion-button>
+    </div>
+  </ion-content>
+}
