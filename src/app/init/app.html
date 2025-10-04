@@ -1,0 +1,32 @@
+<ion-split-pane when="xs" contentId="main">
+  <ion-menu contentId="main">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Menu</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-list>
+        <ion-item button="true" (click)="selectCategory(null)" [class.selected]="selectedCategoryId() === null">
+          Wszystkie produkty
+        </ion-item>
+        @for (category of categories; track $index) {
+          <ion-item button="true" (click)="selectCategory(category.id)" [class.selected]="selectedCategoryId() === category.id">
+            {{ category.name }}
+          </ion-item>
+        }
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main">
+    <!-- <ion-header>
+      <ion-toolbar>
+        <ion-title>Main View</ion-title>
+      </ion-toolbar>
+    </ion-header> -->
+    <ion-content class="ion-padding">
+      <app-products-list [categoryId]="selectedCategoryId()" />
+    </ion-content>
+  </div>
+</ion-split-pane>
