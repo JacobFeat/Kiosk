@@ -1,0 +1,6 @@
+<ion-list class="products-list">
+  @for (product of products(); track product.id) {
+    <app-products-list-item [product]="product" />
+  }
+</ion-list>
+

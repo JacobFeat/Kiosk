@@ -1,0 +1,19 @@
+  <div class="product-box">
+    @if (product()!.image) {
+      <img
+        [src]="product()!.image"
+        width="120"
+        height="120"
+        alt="{{ product()!.name }}"
+        class="product-image"
+      />
+    }
+    <div class="product-info">
+      <h3 class="product-title">{{ product()!.name }}</h3>
+      <div class="product-meta">
+        <span class="product-price">{{ formattedPrice() }}</span>
+        <span class="product-category">{{ product()!.category?.name }}</span>
+      </div>
+    </div>
+  </div>
+
