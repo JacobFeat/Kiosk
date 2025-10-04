@@ -12,6 +12,7 @@ import {
 } from '@ionic/angular/standalone';
 import { ProductsList } from '../shared/services/products-list';
 import { CategoryFilterService } from '../shared/services/category-filter.service';
+import { FloatingCartButtonComponent } from '../shared/components/floating-cart-button/floating-cart-button.component';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +26,7 @@ import { CategoryFilterService } from '../shared/services/category-filter.servic
     IonContent,
     IonList,
     IonItem,
+    FloatingCartButtonComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',

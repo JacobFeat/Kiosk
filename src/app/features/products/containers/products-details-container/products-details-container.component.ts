@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductsList } from '../../../../shared/services/products-list';
+import { CartService } from '../../../../shared/services/cart.service';
 import { Product } from '../../models/product.model';
 import {
   IonHeader,
@@ -33,6 +34,7 @@ export class ProductsDetailsContainerComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly productsList = inject(ProductsList);
+  private readonly cartService = inject(CartService);
 
   readonly product = computed(() => {
     const id = this.route.snapshot.paramMap.get('id');
@@ -42,5 +44,12 @@ export class ProductsDetailsContainerComponent {
 
   goBack() {
     this.router.navigate(['/']);
+  }
+
+  addToCart() {
+    const product = this.product();
+    if (product) {
+      this.cartService.addToCart(product);
+    }
   }
 }
